@@ -1,3 +1,6 @@
+#!/usr/bin/env python3
+"""The funniest one-line excuse your Wi-Fi would give (round 2)."""
+
 import os
 
 LINE = (
@@ -7,12 +10,13 @@ LINE = (
 
 
 def main():
-    assert 1 <= len(LINE) <= 200, "entry must be 1-200 chars"
-    assert "\n" not in LINE and "  " not in LINE, "entry must be one clean line"
+    # Gate guard: one line, 1-200 chars, no stray newlines or double spaces.
+    assert 1 <= len(LINE) <= 200
+    assert "\n" not in LINE and "  " not in LINE
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
+        fh.write(LINE + "\n")
 
 
 if __name__ == "__main__":
